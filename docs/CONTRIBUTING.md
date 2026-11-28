@@ -5,8 +5,8 @@ Thanks for looking. This is a small experimental project; issues and pull reques
 ## Setup
 
 1. Install Godot 4.7.x (a Vulkan-capable GPU is needed for Forward+). Optional: Blender 5.3 (model and print scripts), Node.js (tooling, no npm packages needed), Python 3 with numpy (audio).
-2. Clone the repo. All assets are committed, so `godot --path game` runs the game.
-3. `tools/godot.sh` expects a project-local binary at `.tools/godot/Godot_v4.7.2-stable_linux.x86_64`. Edit it to point at your install if you want the scripts to work unchanged.
+2. Clone the repo and run `./play.sh`. All assets are committed, and `play.sh` runs the initial `godot --headless --path game --import` needed to populate the gitignored `game/.godot/` cache on a fresh clone.
+3. `tools/godot.sh` (and `./play.sh`) auto-detect Godot in order: `GODOT` env var, `.tools/godot/Godot_v4.7.2-stable_linux.x86_64`, `.tools/godot/Godot*`, `PATH` (`godot`, `godot4`), and macOS `Godot.app`.
 
 ## Before you open a pull request
 

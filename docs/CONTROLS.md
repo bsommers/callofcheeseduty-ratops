@@ -31,7 +31,8 @@ Defaults come from the `[input]` section of [`game/project.godot`](../game/proje
 ## Command line
 
 ```sh
-godot --path game -- --level=e1m3     # skip the title and start a level
+./play.sh --level e1m3                 # skip the title and start a level
+godot --path game -- --level=e1m3      # raw Godot (after game/.godot/ has been imported)
 ```
 
 See [LEVELS-AND-ENEMIES.md](LEVELS-AND-ENEMIES.md) for what you will meet.

@@ -78,12 +78,13 @@ Requirements: Godot 4.7.x (the Forward+ renderer needs Vulkan). Blender 5.3 and 
 git clone https://github.com/bsommers/callofcheeseduty-ratops
 cd callofcheeseduty-ratops
 
-# Open game/ in the Godot editor and press F5, or from a shell with godot on PATH:
-godot --path game                          # title screen
-godot --path game -- --level=e1m1          # skip the title, start a level
+./play.sh                          # title screen (bootstraps game/.godot/ on first run)
+./play.sh --level e1m1             # skip the title, start a level
+./play.sh --editor                 # open game/ in the Godot editor
 ```
 
-`tools/godot.sh` is a wrapper that runs a project-local Godot binary from `.tools/` (not in git; edit it to point at your own install).
+`game/.godot/` is gitignored, so running `godot --path game` directly on a fresh clone fails with missing `class_name` and import errors. `./play.sh` locates Godot 4.7 (`--godot` > `GODOT` env var > `.tools/godot/` > `PATH`) and runs the one-time `godot --headless --path game --import` automatically (pass `--reimport` to force a refresh, or run `godot --headless --path game --import && godot --path game` manually).
+`tools/godot.sh` uses the same `GODOT` / `.tools/godot/` / `PATH` lookup for the helper scripts below.
 All models, textures, HDRIs and audio are committed, so a clone runs as-is. Textures and HDRIs are CC0 downloads recorded in [docs/ASSETS.md](docs/ASSETS.md) (re-fetch with `node tools/fetch_assets.mjs`).
 
 ```sh
