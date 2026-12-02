@@ -403,7 +403,7 @@ func _tune_level_lights() -> void:
 	var idx: int = 0
 	for n: Node in all_lights:
 		var l: OmniLight3D = n as OmniLight3D
-		if l == null or l.get_parent() == self or l.name == "FillLight":
+		if l == null or l.get_parent() == self or l.name == "FillLight" or l.name == "HeroRimLight":
 			continue
 		var cx: int = int(floor(l.global_position.x / cell))
 		var cy: int = int(floor(l.global_position.z / cell))
@@ -472,40 +472,80 @@ func _remap_materials() -> void:
 	var mats: Dictionary = _d("materials")
 	if level == null or mats.is_empty():
 		return
+	var mat_cache: Dictionary = {}
 	var geo: Node = level.find_child("Geometry", false, false)
-	if geo == null:
-		return
-	var lib_dir: String = "res://assets/materials/"
-	for n: Node in geo.get_children():
-		var mi: MeshInstance3D = n as MeshInstance3D
-		if mi == null or mi.mesh == null or not String(mi.name).begins_with("Mesh_"):
-			continue
-		var key: String = String(mi.name).trim_prefix("Mesh_")
-		var cfg: Dictionary = {}
-		for mk: Variant in mats:
-			if String(mk).replace(".", "_") == key:
-				cfg = mats[mk] as Dictionary
-				break
-		if cfg.is_empty() or not cfg.has("lib"):
-			continue
-		var cur: Material = mi.mesh.surface_get_material(0)
-		if cur != null and cur.resource_path != "" and not bool(cfg.get("force", false)):
-			continue
-		var path: String = lib_dir + String(cfg["lib"]) + ".tres"
-		if not ResourceLoader.exists(path):
-			continue
-		var m: Material = (load(path) as Material).duplicate()
-		if m is ShaderMaterial:
-			var sm: ShaderMaterial = m as ShaderMaterial
-			if cfg.has("tint"):
-				sm.set_shader_parameter("tint", _c(cfg["tint"]))
-			var params: Dictionary = cfg.get("params", {}) as Dictionary
-			for pk: Variant in params:
-				var pv: Variant = params[pk]
-				sm.set_shader_parameter(String(pk), _c(pv) if pv is Array else pv)
-		elif m is StandardMaterial3D and cfg.has("tint"):
-			(m as StandardMaterial3D).albedo_color = _c(cfg["tint"])
-		mi.material_override = m
+	if geo != null:
+		for n: Node in geo.get_children():
+			var mi: MeshInstance3D = n as MeshInstance3D
+			if mi == null or mi.mesh == null or not String(mi.name).begins_with("Mesh_"):
+				continue
+			var key: String = String(mi.name).trim_prefix("Mesh_")
+			var mk: String = ""
+			for cand: Variant in mats:
+				if String(cand).replace(".", "_") == key:
+					mk = String(cand)
+					break
+			if mk == "":
+				continue
+			var cfg: Dictionary = mats[mk] as Dictionary
+			var cur: Material = mi.mesh.surface_get_material(0)
+			if cur != null and cur.resource_path != "" and not bool(cfg.get("force", false)):
+				continue
+			var m: Material = _resolve_look_material(mk, cfg, mat_cache)
+			if m != null:
+				mi.material_override = m
+	var things: Node = level.find_child("Things", false, false)
+	if things != null:
+		for mi_n: Node in things.find_children("*", "MeshInstance3D", true, false):
+			var mi: MeshInstance3D = mi_n as MeshInstance3D
+			if mi.mesh == null:
+				continue
+			var mk: String = ""
+			if mi.has_meta("mat_name"):
+				mk = str(mi.get_meta("mat_name"))
+			elif mi.get_parent() != null and mi.get_parent().has_meta("mat_name"):
+				mk = str(mi.get_parent().get_meta("mat_name"))
+			if mk == "" or not mats.has(mk):
+				continue
+			var cfg: Dictionary = mats[mk] as Dictionary
+			var cur: Material = mi.material_override if mi.material_override != null else mi.mesh.surface_get_material(0)
+			if cur != null and cur.resource_path != "" and not bool(cfg.get("force", false)):
+				continue
+			var m: Material = _resolve_look_material(mk, cfg, mat_cache)
+			if m != null:
+				mi.material_override = m
+
+
+func _resolve_look_material(mk: String, cfg: Dictionary, cache: Dictionary) -> Material:
+	if cache.has(mk):
+		return cache[mk] as Material
+	if cfg.is_empty() or not cfg.has("lib"):
+		return null
+	var path: String = "res://assets/materials/" + String(cfg["lib"]) + ".tres"
+	if not ResourceLoader.exists(path):
+		return null
+	var m: Material = (load(path) as Material).duplicate()
+	if m is ShaderMaterial:
+		var sm: ShaderMaterial = m as ShaderMaterial
+		if cfg.has("tint") and _shader_has_uniform(sm.shader, "tint"):
+			sm.set_shader_parameter("tint", _c(cfg["tint"]))
+		var params: Dictionary = cfg.get("params", {}) as Dictionary
+		for pk: Variant in params:
+			var pv: Variant = params[pk]
+			sm.set_shader_parameter(String(pk), _c(pv) if pv is Array else pv)
+	elif m is StandardMaterial3D and cfg.has("tint"):
+		(m as StandardMaterial3D).albedo_color = _c(cfg["tint"])
+	cache[mk] = m
+	return m
+
+
+static func _shader_has_uniform(sh: Shader, uname: String) -> bool:
+	if sh == null:
+		return false
+	for u: Dictionary in sh.get_shader_uniform_list():
+		if String(u.get("name", "")) == uname:
+			return true
+	return false
 
 
 func _hide_meshes() -> void:

@@ -88,15 +88,19 @@ void fragment() {
 	float slime = smoothstep(0.55, 0.8, rat_fbm3(v_wpos * 1.7 + 9.0, 4)) * slime_amount
 			* (1.0 - smoothstep(0.0, 0.8, v_wpos.y - puddle_level));
 	alb = mix(alb, slime_color.rgb, slime);
-	alb = mix(alb, alb * alb * 0.85, wm.x * 0.85);
-	alb = mix(alb, alb * water_tint.rgb, puddle);
+	alb = mix(alb, alb * 0.62, wm.x * 0.85);
+	alb = mix(alb, alb * mix(vec3(0.65), water_tint.rgb, 0.45), puddle);
 	rough = mix(rough, 0.15, wm.x * 0.85);
 	rough = mix(rough, 0.25, slime * 0.5);
-	rough = mix(rough, 0.02, puddle);
+	rough = mix(rough, 0.06, puddle);
 	vec3 flat_n = n;
 	if (rain_ripples > 0.0) {
 		vec2 r = rat_ripples(v_wpos.xz, TIME, 3.0) * rain_ripples;
 		flat_n = normalize(n + vec3(r.x, 0.0, r.y));
+	} else if (puddle > 0.01) {
+		float rx = rat_vnoise2(v_wpos.xz * 4.5 + vec2(0.0, TIME * 0.25)) - 0.5;
+		float rz = rat_vnoise2(v_wpos.xz * 4.5 + vec2(17.3, -TIME * 0.22)) - 0.5;
+		flat_n = normalize(n + vec3(rx, 0.0, rz) * 0.04);
 	}
 	nw = normalize(mix(nw, flat_n, puddle));
 

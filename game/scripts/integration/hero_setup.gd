@@ -6,7 +6,7 @@ extends RefCounted
 const LOOPING: PackedStringArray = ["idle", "walk", "run", "sprint", "crouch_idle", "crouch_walk", "fall", "aim_idle", "aim_walk", "victory"]
 const LENGTH_MASK: String = "res://assets/models/hero_fur_length.png"
 const COLOR_MAP: String = "res://assets/models/hero_body_albedo.png"
-const FUR_NAME: String = "fur_rat_brown"
+const FUR_NAME: String = "fur_cat_tabby"
 const HAND_BONE: String = "RightHand"
 
 
@@ -19,6 +19,17 @@ static func apply(player: RatPlayer) -> void:
 	hide_lod1(model)
 	apply_fur(model)
 	attach_hand(model)
+	if player.get_node_or_null("HeroRimLight") == null:
+		var rim := OmniLight3D.new()
+		rim.name = "HeroRimLight"
+		rim.position = Vector3(0.45, 1.85, 1.35)
+		rim.light_color = Color(1.0, 0.92, 0.80)
+		rim.light_energy = 0.55
+		rim.omni_range = 4.2
+		rim.omni_attenuation = 1.4
+		rim.light_specular = 0.15
+		rim.shadow_enabled = false
+		player.add_child(rim)
 
 
 static func set_loops(model: Node) -> int:
@@ -54,7 +65,14 @@ static func apply_fur(model: Node) -> int:
 		base.set_shader_parameter("length_mask", load(LENGTH_MASK))
 	if ResourceLoader.exists(COLOR_MAP):
 		base.set_shader_parameter("color_map", load(COLOR_MAP))
+	base.set_shader_parameter("root_color", Color(0.68, 0.60, 0.52, 1.0))
+	base.set_shader_parameter("tip_color", Color(1.0, 0.96, 0.90, 1.0))
 	base.set_shader_parameter("stripe_amount", 0.0)
+	base.set_shader_parameter("self_shadow", 0.42)
+	base.set_shader_parameter("rim_strength", 0.70)
+	base.set_shader_parameter("rim_tint", 0.75)
+	base.set_shader_parameter("backlight_amount", 0.35)
+	base.set_shader_parameter("roughness", 0.65)
 	base.set_shader_parameter("density", 200.0)
 	var chain: Material = RatMaterials.build_fur(base, RatMaterials.fur_shell_count())
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):

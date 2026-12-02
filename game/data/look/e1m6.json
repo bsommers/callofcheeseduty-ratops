@@ -11,30 +11,30 @@
  },
  "ambient": {
   "color": [
-   0.06,
-   0.022,
-   0.02
+   0.11,
+   0.065,
+   0.055
   ],
   "energy": 1.0
  },
  "tonemap": {
   "mode": "aces",
-  "exposure": 0.85,
+  "exposure": 1.0,
   "white": 5.5
  },
  "fog": {
-  "density": 0.018,
+  "density": 0.011,
   "albedo": [
-   1.0,
-   0.5,
-   0.4
+   0.9,
+   0.45,
+   0.38
   ],
   "emission": [
-   0.05,
+   0.025,
    0.005,
-   0.0
+   0.003
   ],
-  "emission_energy": 0.3,
+  "emission_energy": 0.18,
   "anisotropy": 0.6
  },
  "glow": {
@@ -44,20 +44,20 @@
  "lights": {
   "color": [
    1.0,
-   0.5,
-   0.32
+   0.72,
+   0.48
   ],
-  "energy_mul": 1.0,
-  "range_mul": 1.5,
+  "energy_mul": 2.0,
+  "range_mul": 1.75,
   "flicker": 0.08,
   "zones": {
    "n": {
     "color": [
      1.0,
-     0.82,
-     0.5
+     0.86,
+     0.58
     ],
-    "energy_mul": 1.3,
+    "energy_mul": 2.4,
     "flicker": 0.0
    },
    "d": {
@@ -88,8 +88,8 @@
   "specular": 0.2
  },
  "grade": {
-  "contrast": 1.15,
-  "saturation": 1.05,
+  "contrast": 1.06,
+  "saturation": 0.98,
   "shadow_tint": [
    0.02,
    -0.005,
@@ -103,7 +103,7 @@
  },
  "post": {
   "grain": 0.035,
-  "vignette": 0.55,
+  "vignette": 0.3,
   "vignette_color": [
    0.03,
    0.0,

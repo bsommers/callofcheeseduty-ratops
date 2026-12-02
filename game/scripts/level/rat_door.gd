@@ -30,12 +30,43 @@ func setup(id: String, lock_name: String, passage: String, size: Vector3, mesh_m
 	slide_axis = Vector3.RIGHT if passage == "ns" else Vector3.BACK
 	var slab := Vector3(size.x, size.y, 0.4) if passage == "ns" else Vector3(0.4, size.y, size.z)
 	var mi := MeshInstance3D.new()
+	mi.name = "Slab"
 	var bm := BoxMesh.new()
 	bm.size = slab
 	mi.mesh = bm
 	mi.material_override = mesh_mat
 	mi.position.y = slab.y * 0.5
 	add_child(mi)
+	var trim_m := StandardMaterial3D.new()
+	trim_m.albedo_color = Color(0.22, 0.24, 0.28)
+	trim_m.metallic = 0.6
+	trim_m.roughness = 0.45
+	var trim_specs: Array = []
+	if passage == "ns":
+		trim_specs = [
+			[Vector3(slab.x, 0.14, 0.46), Vector3(0.0, slab.y - 0.07, 0.0)],
+			[Vector3(0.14, slab.y, 0.46), Vector3(-slab.x * 0.5 + 0.07, slab.y * 0.5, 0.0)],
+			[Vector3(0.14, slab.y, 0.46), Vector3(slab.x * 0.5 - 0.07, slab.y * 0.5, 0.0)],
+			[Vector3(slab.x, 0.10, 0.44), Vector3(0.0, slab.y * 0.46, 0.0)],
+		]
+	else:
+		trim_specs = [
+			[Vector3(0.46, 0.14, slab.z), Vector3(0.0, slab.y - 0.07, 0.0)],
+			[Vector3(0.46, slab.y, 0.14), Vector3(0.0, slab.y * 0.5, -slab.z * 0.5 + 0.07)],
+			[Vector3(0.46, slab.y, 0.14), Vector3(0.0, slab.y * 0.5, slab.z * 0.5 - 0.07)],
+			[Vector3(0.44, 0.10, slab.z), Vector3(0.0, slab.y * 0.46, 0.0)],
+		]
+	for i: int in trim_specs.size():
+		var ts: Array = trim_specs[i]
+		var tmi := MeshInstance3D.new()
+		tmi.name = "Trim_%d" % i
+		tmi.set_meta("mat_name", "door.jamb")
+		var tbm := BoxMesh.new()
+		tbm.size = ts[0]
+		tmi.mesh = tbm
+		tmi.position = ts[1]
+		tmi.material_override = trim_m
+		add_child(tmi)
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
 	bs.size = slab

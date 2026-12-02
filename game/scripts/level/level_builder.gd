@@ -226,6 +226,15 @@ func _build_surfaces() -> void:
 				if cm != "ceil.sky":
 					_batch(batches, cm).quad(Vector3(x0, ch, z0), Vector3(x1, ch, z0), Vector3(x1, ch, z1), Vector3(x0, ch, z1), Vector3.DOWN,
 						Vector2(x0, z0), Vector2(x1, z0), Vector2(x1, z1), Vector2(x0, z1))
+					# seal ceiling height transitions so taller rooms do not peer into the void above lower ceilings
+					var step_mat: String = str(z.get("wall", defs.get("wall", "wall.cheddar_brick")))
+					for dv: Vector2i in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+						var nx: int = cx + dv.x
+						var ny: int = cy + dv.y
+						if _has_floor(nx, ny):
+							var nh: float = _ceil_h(nx, ny)
+							if nh > ch + 0.01:
+								_wall_face_band(_batch(batches, step_mat), cx, cy, dv, ch, nh)
 			if _is_walkable(cx, cy) or _push_cells.has(Vector2i(cx, cy)):
 				continue
 			if not _is_solid(cx, cy):
@@ -256,25 +265,29 @@ func _build_surfaces() -> void:
 		mi.mesh = mesh
 		_root_geo.add_child(mi)
 
-## Emit the face of solid cell (cx,cy) that looks toward direction dv.
-func _wall_face(b: _Batch, cx: int, cy: int, dv: Vector2i, hh: float) -> void:
+## Emit the face of cell (cx,cy) toward direction dv across vertical band [y0, y1].
+func _wall_face_band(b: _Batch, cx: int, cy: int, dv: Vector2i, y0: float, y1: float) -> void:
 	var c := cell
 	var x0 := cx * c
 	var x1 := x0 + c
 	var z0 := cy * c
 	var z1 := z0 + c
 	if dv == Vector2i(0, -1):    # north face, normal -Z
-		b.quad(Vector3(x1, 0, z0), Vector3(x0, 0, z0), Vector3(x0, hh, z0), Vector3(x1, hh, z0), Vector3(0, 0, -1),
-			Vector2(x1, 0), Vector2(x0, 0), Vector2(x0, hh), Vector2(x1, hh))
+		b.quad(Vector3(x1, y0, z0), Vector3(x0, y0, z0), Vector3(x0, y1, z0), Vector3(x1, y1, z0), Vector3(0, 0, -1),
+			Vector2(x1, y0), Vector2(x0, y0), Vector2(x0, y1), Vector2(x1, y1))
 	elif dv == Vector2i(0, 1):   # south face, normal +Z
-		b.quad(Vector3(x0, 0, z1), Vector3(x1, 0, z1), Vector3(x1, hh, z1), Vector3(x0, hh, z1), Vector3(0, 0, 1),
-			Vector2(x0, 0), Vector2(x1, 0), Vector2(x1, hh), Vector2(x0, hh))
+		b.quad(Vector3(x0, y0, z1), Vector3(x1, y0, z1), Vector3(x1, y1, z1), Vector3(x0, y1, z1), Vector3(0, 0, 1),
+			Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1))
 	elif dv == Vector2i(-1, 0):  # west face, normal -X
-		b.quad(Vector3(x0, 0, z0), Vector3(x0, 0, z1), Vector3(x0, hh, z1), Vector3(x0, hh, z0), Vector3(-1, 0, 0),
-			Vector2(z0, 0), Vector2(z1, 0), Vector2(z1, hh), Vector2(z0, hh))
+		b.quad(Vector3(x0, y0, z0), Vector3(x0, y0, z1), Vector3(x0, y1, z1), Vector3(x0, y1, z0), Vector3(-1, 0, 0),
+			Vector2(z0, y0), Vector2(z1, y0), Vector2(z1, y1), Vector2(z0, y1))
 	else:                        # east face, normal +X
-		b.quad(Vector3(x1, 0, z1), Vector3(x1, 0, z0), Vector3(x1, hh, z0), Vector3(x1, hh, z1), Vector3(1, 0, 0),
-			Vector2(z1, 0), Vector2(z0, 0), Vector2(z0, hh), Vector2(z1, hh))
+		b.quad(Vector3(x1, y0, z1), Vector3(x1, y0, z0), Vector3(x1, y1, z0), Vector3(x1, y1, z1), Vector3(1, 0, 0),
+			Vector2(z1, y0), Vector2(z0, y0), Vector2(z0, y1), Vector2(z1, y1))
+
+## Emit the face of solid cell (cx,cy) that looks toward direction dv.
+func _wall_face(b: _Batch, cx: int, cy: int, dv: Vector2i, hh: float) -> void:
+	_wall_face_band(b, cx, cy, dv, 0.0, hh)
 
 # ---------------------------------------------------------------- collision
 func _build_collision() -> void:
@@ -322,19 +335,28 @@ func _build_doors() -> void:
 		door.name = "Door_" + str(dd["id"])
 		var h := _ceil_h(v.x, v.y)
 		h = minf(h, 4.0)
+		var door_mat := str(dd.get("mat", "door.wood"))
 		door.setup(str(dd["id"]), str(dd.get("lock", "") if dd.get("lock") != null else ""), str(dd.get("passage", "ns")),
-			Vector3(cell, h, cell), legend_mat.call(str(dd.get("mat", "door.wood"))))
+			Vector3(cell, h, cell), legend_mat.call(door_mat))
+		var slab := door.get_node_or_null("Slab")
+		if slab != null:
+			slab.set_meta("mat_name", door_mat)
+		else:
+			door.set_meta("mat_name", door_mat)
 		door.has_key = Callable(self, "has_key")
 		door.position = cell_center(v.x, v.y)
 		_things_root.add_child(door)
 		# lintel above the door so the opening does not leak up to the ceiling
 		var full := _ceil_h(v.x, v.y)
 		if full > h + 0.01:
+			var lintel_mat := str(data.get("defaults", {}).get("wall", "wall.cheddar_brick"))
 			var lintel := MeshInstance3D.new()
+			lintel.name = "DoorLintel_" + str(dd["id"])
+			lintel.set_meta("mat_name", lintel_mat)
 			var bm := BoxMesh.new()
 			bm.size = Vector3(cell, full - h, cell)
 			lintel.mesh = bm
-			lintel.material_override = get_material(str(data.get("defaults", {}).get("wall", "wall.cheddar_brick")))
+			lintel.material_override = get_material(lintel_mat)
 			lintel.position = cell_center(v.x, v.y, h + (full - h) * 0.5)
 			_things_root.add_child(lintel)
 	var bus := LevelEvents.bus(self)
@@ -351,9 +373,15 @@ func _build_pushwalls() -> void:
 				"s": allowed.append(Vector3(0, 0, 1))
 				"e": allowed.append(Vector3(1, 0, 0))
 				"w": allowed.append(Vector3(-1, 0, 0))
+		var pw_mat := str(pw.get("mat", "wall.cheddar_brick"))
 		var node := RatPushwall.new()
 		node.name = "Pushwall_" + str(pw["id"])
-		node.setup(str(pw["id"]), allowed, Vector3(cell, _ceil_h(v.x, v.y), cell), get_material(str(pw.get("mat", "wall.cheddar_brick"))), cell)
+		node.setup(str(pw["id"]), allowed, Vector3(cell, _ceil_h(v.x, v.y), cell), get_material(pw_mat), cell)
+		var pslab := node.get_node_or_null("Slab")
+		if pslab != null:
+			pslab.set_meta("mat_name", pw_mat)
+		else:
+			node.set_meta("mat_name", pw_mat)
 		node.position = cell_center(v.x, v.y)
 		_things_root.add_child(node)
 

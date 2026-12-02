@@ -11,9 +11,9 @@
  },
  "ambient": {
   "color": [
-   0.035,
-   0.045,
-   0.042
+   0.085,
+   0.1,
+   0.105
   ],
   "energy": 1.0
  },
@@ -32,12 +32,12 @@
  },
  "lights": {
   "color": [
-   0.86,
-   0.95,
+   0.88,
+   0.96,
    1.0
   ],
-  "energy_mul": 1.8,
-  "range_mul": 1.4,
+  "energy_mul": 2.4,
+  "range_mul": 1.7,
   "flicker": 0.025,
   "flicker_speed": 9.0,
   "size": 0.3,
@@ -70,8 +70,8 @@
   }
  },
  "grade": {
-  "contrast": 1.18,
-  "saturation": 0.78,
+  "contrast": 1.08,
+  "saturation": 0.85,
   "shadow_tint": [
    -0.01,
    0.012,
@@ -90,6 +90,6 @@
  },
  "post": {
   "grain": 0.04,
-  "vignette": 0.4
+  "vignette": 0.25
  }
 }

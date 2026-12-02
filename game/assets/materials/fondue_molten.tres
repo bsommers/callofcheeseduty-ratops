@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fondue.gdshader" id="1_fondue"]
+
+[resource]
+resource_name = "fondue_molten"
+render_priority = 0
+shader = ExtResource("1_fondue")
+shader_parameter/crust_color = Color(0.58, 0.2, 0.03, 1)
+shader_parameter/molten_color = Color(1, 0.62, 0.1, 1)
+shader_parameter/hot_color = Color(1, 0.86, 0.35, 1)
+shader_parameter/flow_speed = 0.25
+shader_parameter/swirl_speed = 0.15
+shader_parameter/scale = 1.1
+shader_parameter/emission_strength = 0.7
+shader_parameter/bump_strength = 0.85

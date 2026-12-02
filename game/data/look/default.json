@@ -15,9 +15,9 @@
  "ambient": {
   "source": "color",
   "color": [
-   0.05,
-   0.045,
-   0.05
+   0.1,
+   0.095,
+   0.1
   ],
   "energy": 1.0,
   "sky_contribution": 0.5
@@ -29,10 +29,10 @@
  },
  "auto_exposure": {
   "enabled": true,
-  "scale": 0.35,
+  "scale": 0.4,
   "speed": 1.0,
-  "min_sensitivity": 80.0,
-  "max_sensitivity": 420.0,
+  "min_sensitivity": 60.0,
+  "max_sensitivity": 300.0,
   "multiplier": 1.0
  },
  "sdfgi": {
@@ -46,10 +46,10 @@
  },
  "ssao": {
   "radius": 1.1,
-  "intensity": 3.0,
-  "power": 1.7,
+  "intensity": 1.65,
+  "power": 1.35,
   "detail": 0.7,
-  "light_affect": 0.25,
+  "light_affect": 0.15,
   "channel_affect": 0.4
  },
  "ssil": {
@@ -140,16 +140,16 @@
   ]
  },
  "post": {
-  "grain": 0.03,
+  "grain": 0.022,
   "grain_size": 1.4,
-  "vignette": 0.35,
+  "vignette": 0.24,
   "vignette_softness": 0.7,
   "vignette_color": [
    0.0,
    0.0,
    0.0
   ],
-  "ca": 0.6
+  "ca": 0.35
  },
  "sun": {
   "enabled": false
@@ -166,16 +166,16 @@
    0.7,
    1.0
   ],
-  "energy": 0.04,
-  "specular": 0.05
+  "energy": 0.16,
+  "specular": 0.08
  },
  "lights": {
   "energy_mul": 2.2,
-  "range_mul": 1.4,
+  "range_mul": 1.65,
   "attenuation": 1.0,
-  "size": 0.15,
-  "specular": 0.5,
-  "indirect": 1.2,
+  "size": 0.38,
+  "specular": 0.2,
+  "indirect": 1.5,
   "fog_energy": 0.7,
   "flicker": 0.0
  },
@@ -208,18 +208,18 @@
   "medium": {
    "probes": false,
    "post": true,
-   "shadow_lights": 4,
+   "shadow_lights": 3,
    "no_gi_ambient_mul": 1.6
   },
   "high": {
    "probes": true,
    "post": true,
-   "shadow_lights": 6
+   "shadow_lights": 4
   },
   "ultra": {
    "probes": true,
    "post": true,
-   "shadow_lights": 10
+   "shadow_lights": 6
   }
  },
  "materials": {
@@ -232,12 +232,14 @@
    ]
   },
   "wall.swiss_block": {
-   "lib": "tri_painted_plaster_wall",
-   "tint": [
-    1.0,
-    0.88,
-    0.5
-   ]
+   "lib": "cheese_swiss",
+   "params": {
+    "hole_density": 1.6,
+    "hole_radius": 0.38,
+    "paste_roughness": 0.48,
+    "gloss_clearcoat": 0.2,
+    "depth_offset": false
+   }
   },
   "wall.blue_stone": {
    "lib": "tri_mossy_stone_wall",
@@ -250,21 +252,34 @@
   "wall.parmesan_block": {
    "lib": "tri_damaged_plaster",
    "tint": [
-    1.0,
-    0.93,
-    0.75
-   ]
+    0.95,
+    0.88,
+    0.72
+   ],
+   "params": {
+    "normal_strength": 1.5,
+    "macro_variation": 0.4,
+    "grime_amount": 0.35
+   }
   },
   "wall.wax_rind": {
-   "lib": "tri_painted_plaster_wall",
-   "tint": [
-    0.78,
-    0.14,
-    0.1
-   ]
+   "lib": "cheese_wax_red",
+   "params": {
+    "rind_roughness": 0.32,
+    "rind_bumps": 0.25
+   }
   },
   "wall.gold_foil": {
-   "lib": "gold_foil"
+   "lib": "gold_foil",
+   "params": {
+    "roughness": 0.28,
+    "crinkle": 0.65,
+    "crinkle_scale": 3.5,
+    "sparkle_emission": 0.08
+   }
+  },
+  "wall.fondue_fall": {
+   "lib": "fondue_molten"
   },
   "wall.moldy_brick": {
    "lib": "tri_brick_moss_001"
@@ -345,7 +360,61 @@
    "lib": "tri_metal_grate_rusty"
   },
   "floor.gold": {
-   "lib": "tri_gold"
+   "lib": "tri_gold",
+   "params": {
+    "roughness_scale": 0.42,
+    "normal_strength": 1.3
+   }
+  },
+  "floor.fondue": {
+   "lib": "fondue_molten"
+  },
+  "door.wood": {
+   "lib": "tri_dark_wooden_planks",
+   "tint": [
+    0.85,
+    0.72,
+    0.58
+   ]
+  },
+  "door.steel": {
+   "lib": "tri_metal_plate",
+   "tint": [
+    0.75,
+    0.8,
+    0.85
+   ]
+  },
+  "door.gold": {
+   "lib": "tri_gold",
+   "tint": [
+    1.0,
+    0.86,
+    0.45
+   ],
+   "params": {
+    "roughness_scale": 0.45
+   }
+  },
+  "door.silver": {
+   "lib": "tri_metal_plate",
+   "tint": [
+    0.9,
+    0.94,
+    1.0
+   ],
+   "params": {
+    "roughness_scale": 0.35,
+    "metallic_scale": 0.85
+   }
+  },
+  "door.jamb": {
+   "lib": "tri_metal_plate",
+   "tint": [
+    0.32,
+    0.34,
+    0.38
+   ]
   },
   "floor.blue": {
    "lib": "tri_marble_01",

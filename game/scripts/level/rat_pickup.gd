@@ -8,8 +8,19 @@ signal taken(item: Dictionary)
 var item: Dictionary = {}
 var item_id: String = ""
 var _t: float = 0.0
-var _mesh: MeshInstance3D
+var _mesh: Node3D
 var _base_y: float = 0.7
+
+
+## Replace the placeholder mesh with a real 3D visual node, preserving rotation/bobbing and collision.
+func set_visual(node: Node3D, base_y: float = 0.55) -> void:
+	if _mesh != null and is_instance_valid(_mesh):
+		_mesh.queue_free()
+	_mesh = node
+	_base_y = base_y
+	if _mesh != null:
+		_mesh.position.y = _base_y
+		add_child(_mesh)
 
 func setup(it: Dictionary, color: Color, shape: String) -> void:
 	item = it

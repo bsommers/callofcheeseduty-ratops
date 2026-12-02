@@ -1,6 +1,10 @@
 #!/bin/sh
 # Render ONE real GPU frame of a scene or level to PNG without a window on the user's desktop.
 # usage: tools/shot.sh <scene.tscn|level-id> <out.png> [--cam x,y,z,yaw,pitch] [--size WxH] [--frames N] [--fov deg] [--user-arg --k=v]...
+#   level-id extras: [--play] spawn the hero + the level's enemies like the game does (without --cam the hero's own
+#   over-the-shoulder camera is used); [--at x,z,yaw] hero position; [--spawn kind:x:z:yaw,...] extra posed enemies;
+#   [--ai] let enemies act (default frozen in idle); [--anim clip] hero clip; [--quality 0..3] preset for this run.
+#   Prints SHOT_TIME gpu_ms_median/cpu_ms_median (last 60 frames).
 # Method: private Xvfb server (own display number, never :0), Godot Forward+ on Vulkan (RADV, real GPU);
 # the X11 window lives only inside Xvfb. Xvfb has no DRI3, so RADV reports no present queue; MESA_VK_WSI_DEBUG=sw
 # makes Mesa present through a CPU copy (XPutImage) while ALL rendering stays on the GPU. GPU picked by
@@ -17,6 +21,12 @@ while [ $# -gt 0 ]; do
     --frames) FRAMES="$2"; shift 2;;
     --fov) FOV="$2"; shift 2;;
     --user-arg) UARGS="$UARGS $2"; shift 2;;
+    --play) UARGS="$UARGS --play=1"; shift;;
+    --ai) UARGS="$UARGS --ai=1"; shift;;
+    --at) UARGS="$UARGS --at=$2"; shift 2;;
+    --spawn) UARGS="$UARGS --spawn=$2"; shift 2;;
+    --anim) UARGS="$UARGS --anim=$2"; shift 2;;
+    --quality) UARGS="$UARGS --quality=$2"; shift 2;;
     *) echo "unknown option $1" >&2; exit 2;;
   esac
 done

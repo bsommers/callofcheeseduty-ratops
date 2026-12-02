@@ -19,6 +19,7 @@ func setup(id: String, allowed: Array[Vector3], size: Vector3, mat: Material, ce
 	collision_mask = 0
 	add_to_group("pushwall")
 	var mi := MeshInstance3D.new()
+	mi.name = "Slab"
 	var bm := BoxMesh.new()
 	bm.size = size
 	mi.mesh = bm

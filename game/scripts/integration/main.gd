@@ -62,9 +62,10 @@ func _brighten(_lvl: Node) -> void:
 	if player.get_node_or_null("FillLight") == null:
 		var l: OmniLight3D = OmniLight3D.new()
 		l.name = "FillLight"
-		l.position = Vector3(0.0, 1.9, 0.0)
+		l.position = Vector3(0.0, 2.0, 0.6)
 		l.light_color = Color(1.0, 0.86, 0.62)
-		l.light_energy = 0.8
+		l.light_energy = 0.35
+		l.light_specular = 0.12
 		l.omni_range = 9.0
 		l.shadow_enabled = false
 		player.add_child(l)

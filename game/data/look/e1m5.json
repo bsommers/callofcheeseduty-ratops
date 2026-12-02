@@ -11,9 +11,9 @@
  },
  "ambient": {
   "color": [
-   0.02,
-   0.04,
-   0.06
+   0.1,
+   0.13,
+   0.17
   ],
   "energy": 1.0
  },
@@ -23,7 +23,7 @@
   "white": 5.0
  },
  "fog": {
-  "density": 0.02,
+  "density": 0.013,
   "albedo": [
    0.5,
    0.78,
@@ -39,18 +39,18 @@
  },
  "lights": {
   "color": [
-   0.45,
-   0.72,
+   0.6,
+   0.82,
    1.0
   ],
-  "energy_mul": 2.4,
-  "range_mul": 1.5,
+  "energy_mul": 2.5,
+  "range_mul": 1.7,
   "zones": {
    "v": {
     "color": [
      1.0,
-     0.78,
-     0.38
+     0.84,
+     0.52
     ],
     "energy_mul": 2.6
    },
@@ -68,6 +68,8 @@
      0.72,
      0.45
     ],
+    "energy_mul": 2.8,
+    "range_mul": 2.0,
     "flicker": 0.08
    },
    "e": {
@@ -102,7 +104,7 @@
  },
  "post": {
   "grain": 0.035,
-  "vignette": 0.42,
+  "vignette": 0.26,
   "vignette_color": [
    0.0,
    0.004,
