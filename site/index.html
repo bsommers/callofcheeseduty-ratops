@@ -151,24 +151,24 @@
 
 <section id="download" class="wrap">
   <h2>Download</h2>
-  <p class="lead" id="dl-lead">Pick your platform. Builds are unsigned (see the install notes), roughly 180-220 MB each. Version 0.1.0.</p>
+  <p class="lead" id="dl-lead">Pick your platform. Builds are unsigned (see the install notes), roughly 209-252 MB each. Version 0.2.0.</p>
   <div class="grid dl" id="dl-grid">
     <article class="card os" data-os="linux">
       <h3>Linux <small>x86_64</small></h3>
-      <p><a class="btn" href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/kasekrieg-ratops-0.1.0-linux-x86_64-install.sh">Self-extracting installer (176 MB)</a></p>
+      <p><a class="btn" href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/kasekrieg-ratops-0.2.0-linux-x86_64-install.sh">Self-extracting installer (209 MB)</a></p>
       <ul class="alt">
-        <li><a href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/kasekrieg-ratops-0.1.0-linux-x86_64.tar.gz">.tar.gz</a> (176 MB)</li>
-        <li><a href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/kasekrieg-ratops_0.1.0_amd64.deb">.deb</a> (176 MB)</li>
+        <li><a href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/kasekrieg-ratops-0.2.0-linux-x86_64.tar.gz">.tar.gz</a> (209 MB)</li>
+        <li><a href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/kasekrieg-ratops_0.2.0_amd64.deb">.deb</a> (209 MB)</li>
       </ul>
     </article>
     <article class="card os" data-os="windows">
       <h3>Windows <small>x64</small></h3>
-      <p><a class="btn" href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/KasekriegRatOps-windows-x64-setup.zip">Setup .zip (189 MB)</a></p>
+      <p><a class="btn" href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/KasekriegRatOps-windows-x64-setup.zip">Setup .zip (221 MB)</a></p>
       <p class="note">Unzip and run <code>install.cmd</code>.</p>
     </article>
     <article class="card os" data-os="macos">
       <h3>macOS</h3>
-      <p><a class="btn" href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/KasekriegRatOps-macos.dmg">.dmg (221 MB)</a></p>
+      <p><a class="btn" href="https://github.com/bsommers/callofcheeseduty-ratops/releases/latest/download/KasekriegRatOps-macos.dmg">.dmg (252 MB)</a></p>
       <p class="note">Copy the app to Applications first.</p>
     </article>
   </div>
@@ -192,7 +192,7 @@
   <h3 class="sub-h">Install notes</h3>
   <div class="grid notes">
     <details class="card" data-os="linux" open><summary>Linux</summary>
-      <p>Run the installer script (<code>sh kasekrieg-ratops-0.1.0-linux-x86_64-install.sh</code>), or unpack the tarball and run <code>kasekrieg-ratops.sh</code>, or <code>sudo apt install ./kasekrieg-ratops_0.1.0_amd64.deb</code> (sudo is only needed for the .deb, which installs system-wide). Needs a Vulkan-capable GPU and driver. Remove with <code>--uninstall</code>.</p></details>
+      <p>Run the installer script (<code>sh kasekrieg-ratops-0.2.0-linux-x86_64-install.sh</code>), or unpack the tarball and run <code>kasekrieg-ratops.sh</code>, or <code>sudo apt install ./kasekrieg-ratops_0.2.0_amd64.deb</code> (sudo is only needed for the .deb, which installs system-wide). Needs a Vulkan-capable GPU and driver. Remove with <code>--uninstall</code>.</p></details>
     <details class="card" data-os="windows"><summary>Windows</summary>
       <p>Unzip and run <code>install.cmd</code> (per user, no admin; <code>install.ps1 -AllUsers</code> for Program Files). <b>SmartScreen warns</b> because the exe is unsigned: click <b>More info</b>, then <b>Run anyway</b>. Uninstall from Apps &amp; Features or <code>uninstall.ps1</code>; saves are kept.</p></details>
     <details class="card" data-os="macos"><summary>macOS</summary>
@@ -201,14 +201,14 @@
 
   <h3 class="sub-h">Verify your download</h3>
   <div class="code"><code>sha256sum -c SHA256SUMS</code><button class="copy" type="button">Copy</button></div>
-  <p class="note">On macOS use <code>shasum -a 256 -c SHA256SUMS</code>. Expected for 0.1.0:</p>
+  <p class="note">On macOS use <code>shasum -a 256 -c SHA256SUMS</code>. Expected for 0.2.0:</p>
   <table class="sums">
     <tbody>
-      <tr><th scope="row">kasekrieg-ratops-0.1.0-linux-x86_64.tar.gz</th><td>6ce79d356aa07f522381e953b6f33dcf6b7b163be884bec4452cbe1519edbb20</td></tr>
-      <tr><th scope="row">kasekrieg-ratops_0.1.0_amd64.deb</th><td>ccc2b042f7c5e2c57ee6faaf47669fdb19ab2e464fdd2cc65be776080419bd7d</td></tr>
-      <tr><th scope="row">kasekrieg-ratops-0.1.0-linux-x86_64-install.sh</th><td>02c08dd3ad708fa156774df1fe6f555fc14799a83ecca76530167927c5406107</td></tr>
-      <tr><th scope="row">KasekriegRatOps-windows-x64-setup.zip</th><td>1e25f40b1092b358941b4bd25d6b8a556b93e57f03ed75b446b9e4015523b7ae</td></tr>
-      <tr><th scope="row">KasekriegRatOps-macos.dmg</th><td>265a9e16e632a7495d8114aab86132c785d5ef6d265fa9820584bb440561ea7b</td></tr>
+      <tr><th scope="row">kasekrieg-ratops-0.2.0-linux-x86_64.tar.gz</th><td>cc8fe243811b3ff47e53dd01b8d44f0f76f0787074070c6daaef2e5d80af58dd</td></tr>
+      <tr><th scope="row">kasekrieg-ratops_0.2.0_amd64.deb</th><td>bce74ca4130e46ba0a52edd775baf1bf920a2388e5a8ef2ac041675237ba1339</td></tr>
+      <tr><th scope="row">kasekrieg-ratops-0.2.0-linux-x86_64-install.sh</th><td>72e64c52537f95fe1b9c126ba505020cade1664411960a2d566918f5cf7ec06a</td></tr>
+      <tr><th scope="row">KasekriegRatOps-windows-x64-setup.zip</th><td>5c254ea39b070cfcf769e5f3dedce877e60333f274e4cffb0aea2edf2f4d53d9</td></tr>
+      <tr><th scope="row">KasekriegRatOps-macos.dmg</th><td>19bb467a68d92e281b9d301393dbc311cf5414506cae4898fb712f79a752ccd7</td></tr>
     </tbody>
   </table>
   <p class="note">Known issues and release notes: <a href="https://github.com/bsommers/callofcheeseduty-ratops/blob/main/docs/RELEASE-NOTES.md">RELEASE-NOTES.md</a>. Expect a hard game.</p>

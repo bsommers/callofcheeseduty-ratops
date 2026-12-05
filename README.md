@@ -24,7 +24,7 @@ in the repo is generated from text (Blender scripts, GDScript, Python audio synt
 | ![Boss hall with the hero in the foreground](docs/img/gameplay-boss.jpg) | ![The cast: boss, panzer, officer, trooper, sewer rat, mouse](docs/img/rat-lineup.jpg) |
 
 > These are real captures from the Godot renderer (960x540, Vulkan) and Blender previews, taken during development.
-> The game is a work in progress and an honest 0.1.0: see [Known issues](docs/RELEASE-NOTES.md#known-issues).
+> The game is a work in progress and an honest 0.2.0: see [Known issues](docs/RELEASE-NOTES.md#known-issues).
 
 ## Features
 
@@ -43,7 +43,7 @@ in the repo is generated from text (Blender scripts, GDScript, Python audio synt
 ## Install
 
 Download assets from [GitHub Releases](https://github.com/bsommers/callofcheeseduty-ratops/releases). Builds are
-unsigned and un-notarised, so your OS will warn you. Each is about 190 MB. Verify with `SHA256SUMS`.
+unsigned and un-notarised, so your OS will warn you. Each is roughly 209–252 MB. Verify with `SHA256SUMS`.
 
 | OS | Asset | How |
 |---|---|---|

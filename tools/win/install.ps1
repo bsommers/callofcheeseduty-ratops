@@ -19,7 +19,7 @@ $key = "$root\Software\Microsoft\Windows\CurrentVersion\Uninstall\KasekriegRatOp
 New-Item -Force -Path $key | Out-Null
 $un = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$InstallDir\uninstall.ps1`""
 $size = [int]((Get-Item (Join-Path $InstallDir $exe)).Length / 1KB)
-@{ DisplayName=$name; DisplayVersion="1.0"; Publisher="RAT OPS"; InstallLocation=$InstallDir; DisplayIcon=(Join-Path $InstallDir $exe);
+@{ DisplayName=$name; DisplayVersion="0.2.0"; Publisher="RAT OPS"; InstallLocation=$InstallDir; DisplayIcon=(Join-Path $InstallDir $exe);
    UninstallString=$un; QuietUninstallString="$un -Quiet"; NoModify=1; NoRepair=1; EstimatedSize=$size }.GetEnumerator() | ForEach-Object {
   $t = if ($_.Value -is [int]) { "DWord" } else { "String" }; New-ItemProperty -Path $key -Name $_.Key -Value $_.Value -PropertyType $t -Force | Out-Null }
 # remember scope for the uninstaller

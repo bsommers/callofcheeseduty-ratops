@@ -8,7 +8,7 @@ Start at the [README](../README.md) for what the game is and how to install and 
 |---|---|
 | [CONTROLS.md](CONTROLS.md) | Keyboard, mouse and gamepad bindings, tips, command-line flag |
 | [LEVELS-AND-ENEMIES.md](LEVELS-AND-ENEMIES.md) | The six levels, six enemy kinds, five weapons, items, skill levels |
-| [RELEASE-NOTES.md](RELEASE-NOTES.md) | 0.1.0 contents, requirements, install and open steps, known issues |
+| [RELEASE-NOTES.md](RELEASE-NOTES.md) | 0.2.0 contents, requirements, install and open steps, known issues |
 
 ## Understanding the code
 

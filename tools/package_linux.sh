@@ -3,7 +3,7 @@
 # Packages build/linux/ into dist/: .tar.gz, .deb, and a self-extracting per-user installer .sh
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VER="${VERSION:-0.1.0}"
+VER="${VERSION:-0.2.0}"
 N=kasekrieg-ratops
 B="$ROOT/build/linux"; D="$ROOT/dist"; W="$(mktemp -d "$ROOT/build/pkg.XXXXXX")"
 trap 'rm -rf "$W"' EXIT
