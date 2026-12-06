@@ -6,7 +6,7 @@ Photoreal third-person rat-versus-rat shooter (Godot 4.7, Forward+). Unsigned, u
 - **Look-dev pass 2**: rebalanced per-level lighting (`e1m1`–`e1m6`), hero tabby fur and `HeroRimLight` readability, ceiling-height transition fascias (sealing floating ceiling voids in `e1m3`/`e1m6`), metallic door jambs and PBR `Things` remapping, GLB models for all 16 pickup types plus new props (`alarm_light`, `puddle_milk`, `fish_bones`, `plant`), molten fondue shader (`fondue_molten`), wet stone puddle fix, and 24-view look-dev shot harness (`tools/look_shots.mjs`).
 - **Portable launcher**: `./play.sh` with automatic cold-clone asset import.
 - **Gameplay & packaging fixes**: fixed export filter so all model PNG textures ship in exported PCKs; fixed `e1m3`/`e1m6` QA bot stalls, unified animation loop flags, and art polish leftovers (`e1m6` glow, paws/knees, panzer arm, sewer fur).
-- **Verification**: 90/90 headless logic/integration tests passing (`tools/run_tests.sh`), 6/6 levels cleared in headless QA (`tools/qa.sh all --god`), Linux tarball headless launch and macOS Metal launch (`bill@bigmac.local`, Apple M4 Pro) smoke-tested.
+- **Verification**: 90/90 headless logic/integration tests passing (`tools/run_tests.sh`), 6/6 levels cleared in headless QA (`tools/qa.sh all --god`), Linux tarball headless launch, macOS Metal launch (`bill@bigmac.local`, Apple M4 Pro), and Windows 11 live GUI (install, menu, `e1m1` on D3D12, uninstall) verified.
 
 ## What is in the game
 - 6 levels (e1m1 to e1m6), 4 difficulty skills (0 Kitten to 3), keys and locked doors, secrets (pushwalls), treasure, exit switch.
@@ -38,7 +38,7 @@ Photoreal third-person rat-versus-rat shooter (Godot 4.7, Forward+). Unsigned, u
 - Verify downloads with `sha256sum -c SHA256SUMS` (`shasum -a 256 -c` on macOS).
 
 ## Known issues
-- Windows: `0.2.0` was verified via Godot export and zip packaging rather than a live GUI run on the Windows VM; the exe still uses the default Godot icon, and `uninstall.ps1` leaves its folder if the launching session ends within 3 s (delete the folder by hand).
+- Windows: live GUI verified on a Windows 11 VM via D3D12 WARP fallback (no audio device in VM -> dummy driver); the exe still uses the default Godot icon, and `uninstall.ps1` leaves its folder if the launching session ends within 3 s (delete the folder by hand).
 - macOS: Metal 4.0 boot and `main.tscn` load verified on Apple M4 Pro, without a GUI screenshot (`ssh` has no display grant). `codesign --verify --deep --strict` reports a sealed-resource problem (non-ASCII app name, large PCK in Resources); the app still launches.
 - Balance: higher skill tiers remain challenging; the headless QA bot clears all 6 levels in god mode (`tools/qa.sh all --god`), while higher difficulty tuning is ongoing.
 - Textures are trimmed/compressed to cut package size (about 209–252 MB per OS); expect lower texture fidelity than the source assets.
