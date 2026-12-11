@@ -18,7 +18,8 @@ func snap_to_ground(extra: float = 0.0) -> void:
 		position.y = maxf(ground.height_at(position.x, position.z), FarmTerrain.WATER_LEVEL - 0.05) + extra
 
 func face_toward(target: Vector3, instant: bool = true, delta: float = 0.0) -> void:
-	var d := target - global_position
+	var origin: Vector3 = global_position if is_inside_tree() else position
+	var d := target - origin
 	d.y = 0.0
 	if d.length() < 0.01:
 		return

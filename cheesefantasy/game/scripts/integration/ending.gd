@@ -162,8 +162,7 @@ func _build_scene() -> SubViewportContainer:
 	_cam.fov = 52.0
 	_cam.far = 300.0
 	vp.add_child(_cam)
-	_cam.position = Vector3(0, 1.6, 8.5)
-	_cam.look_at(Vector3(0, 1.5, -4))
+	_cam.look_at_from_position(Vector3(0, 1.6, 8.5), Vector3(0, 1.5, -4))
 	_cam.current = true
 	return svc
 

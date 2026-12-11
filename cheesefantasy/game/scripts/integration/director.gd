@@ -13,6 +13,7 @@ const AREA_ZONES: Array = [["rainbow_orchard", Vector2(-52, -36), 14.0], ["pond"
 var story: Story = null
 var delve: CaveDelve = null
 var shrine: ShrineUI = null
+var ending: EndingScreen = null
 var music_hold: bool = false
 var ending_active: bool = false
 var _music: String = ""
@@ -47,11 +48,14 @@ func reset() -> void:
 	_farm = null
 	_music = ""
 	WorldBus.locked = false
-	for n: Node in [delve, shrine]:
+	for n: Node in [delve, shrine, ending, _battle_node, _cook_layer]:
 		if n != null and is_instance_valid(n):
 			n.queue_free()
 	delve = null
 	shrine = null
+	ending = null
+	_battle_node = null
+	_cook_layer = null
 
 
 func _process(delta: float) -> void:
@@ -277,9 +281,11 @@ func start_ending() -> void:
 	GameState.set_flag("game_complete", true)
 	Story.setq(Story.MAIN, 5)
 	Story.setq(Story.MAIN, "done")
-	var e: EndingScreen = EndingScreen.new()
-	get_tree().root.add_child(e)
-	e.finished.connect(func() -> void:
+	ending = EndingScreen.new()
+	get_tree().root.add_child(ending)
+	ending.finished.connect(func() -> void:
+		ending = null
+		ending_active = false
 		var gr: Node = get_tree().get_first_node_in_group("game_root")
 		if gr != null:
 			gr.call("go_title"))

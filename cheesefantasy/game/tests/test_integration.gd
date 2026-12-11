@@ -33,6 +33,8 @@ func test_battle_loop() -> void:
 	check(bool(d.last_applied.get("won", false)), "stub battle won at high level")
 	check(int(gs.gold) >= gold0, "gold applied")
 	check(not WorldBus.locked, "world unlocked")
+	Director.reset()
+	await tree.process_frame
 
 
 func test_dish_tier() -> void:

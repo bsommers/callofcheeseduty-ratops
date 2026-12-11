@@ -447,41 +447,54 @@ func _play_summon(b: Dictionary, fx: Array) -> void:
 ## Instant visuals for effect beats (numbers, hit reactions, KO, status icons).
 func _apply_effects(fx: Array, caster: BattleActorView) -> void:
 	var stagger: float = 0.0
+	var target_hits: Dictionary = {}
 	for e: Dictionary in fx:
 		var t: String = str(e.type)
-		var tv: BattleActorView = views.get(str(e.get("target", "")), null)
+		var tid: String = str(e.get("target", ""))
+		var tv: BattleActorView = views.get(tid, null)
+		var hit_idx: int = int(target_hits.get(tid, 0))
+		var y_off: float = float(hit_idx) * 0.42
 		match t:
 			"damage":
 				if tv != null:
 					var big: bool = bool(e.get("crit", false))
+					var weak: bool = bool(e.get("weak", false))
 					tv.hit(1.6 if big else 1.0)
 					var col: Color = Color(1, 1, 1) if not big else Color(1, 0.85, 0.2)
 					var el: String = str(e.get("element", "none"))
 					if el != "none" and el != "":
 						col = col.lerp(BattleVfx.COL.get(el, col), 0.35)
-					popup(tv.top() + Vector3(0.35 * (1.0 if int(stagger / 0.18) % 2 == 0 else -1.0), stagger * 2.0, 0), str(int(e.amount)), col, 1.35 if big else 1.0, stagger)
+					popup(tv.top() + Vector3(0.32 * (1.0 if hit_idx % 2 == 0 else -1.0), y_off, 0), str(int(e.amount)), col, 1.35 if big else 1.0, stagger)
 					if big:
-						popup(tv.top() + Vector3(0, 0.45, 0), "CRITICAL!", Color(1, 0.8, 0.2), 0.6, stagger)
-					if bool(e.get("weak", false)):
-						popup(tv.top() + Vector3(0, 0.45 if not big else 0.8, 0), "WEAK!", Color(1, 0.55, 0.2), 0.65, stagger)
+						popup(tv.top() + Vector3(0, y_off + 0.45, 0), "CRITICAL!", Color(1, 0.8, 0.2), 0.6, stagger)
+					if weak:
+						popup(tv.top() + Vector3(0, y_off + (0.8 if big else 0.45), 0), "WEAK!", Color(1, 0.55, 0.2), 0.65, stagger)
+					target_hits[tid] = hit_idx + (2 if (big or weak) else 1)
 					stagger += 0.18
 			"miss":
 				if tv != null:
-					popup(tv.top(), "Miss", Color(0.8, 0.85, 1.0), 0.8, stagger)
+					popup(tv.top() + Vector3(0, y_off, 0), "Miss", Color(0.8, 0.85, 1.0), 0.8, stagger)
+					target_hits[tid] = hit_idx + 1
+					stagger += 0.14
 			"heal", "regen":
 				if tv != null:
-					popup(tv.top() + Vector3(0, stagger * 4.0, 0), "+%d" % int(e.amount), Color(0.45, 1.0, 0.5), 1.0, stagger)
+					popup(tv.top() + Vector3(0, y_off, 0), "+%d" % int(e.amount), Color(0.45, 1.0, 0.5), 1.0, stagger)
 					vfx.burst(tv.global_position + Vector3(0, 0.2, 0), Color(0.6, 1.0, 0.6), Color(0.3, 1.0, 0.4, 0.0), 14, 0.9,
 						Vector3.UP, 15.0, 0.8, 1.6, Vector3.ZERO, 0.04, 0.09, 0.4)
+					target_hits[tid] = hit_idx + 1
 					stagger += 0.18
 			"mp":
 				if tv != null:
-					popup(tv.top(), "%+d MP" % int(e.amount), Color(0.5, 0.75, 1.0), 0.8, stagger)
+					popup(tv.top() + Vector3(0, y_off, 0), "%+d MP" % int(e.amount), Color(0.5, 0.75, 1.0), 0.8, stagger)
+					target_hits[tid] = hit_idx + 1
+					stagger += 0.14
 			"revive":
 				if tv != null:
 					tv.set_down(false)
 					vfx.play("revive", "light", tv.global_position, [tv.global_position])
-					popup(tv.top(), "+%d" % int(e.amount), Color(1, 0.95, 0.6), 1.0, stagger)
+					popup(tv.top() + Vector3(0, y_off, 0), "+%d" % int(e.amount), Color(1, 0.95, 0.6), 1.0, stagger)
+					target_hits[tid] = hit_idx + 1
+					stagger += 0.18
 			"down":
 				if tv != null:
 					tv.set_down(true)
@@ -489,8 +502,9 @@ func _apply_effects(fx: Array, caster: BattleActorView) -> void:
 				if tv != null:
 					var sid: String = str(e.get("status", ""))
 					var nm: String = str(Data.STATUSES.get(sid, {}).get("name", sid))
-					popup(tv.top() + Vector3(0, 0.3, 0), "Immune" if e.get("immune", false) else nm,
+					popup(tv.top() + Vector3(0, y_off + 0.35, 0), "Immune" if e.get("immune", false) else nm,
 						BattleHud.STATUS_COL.get(sid, Color(0.9, 0.9, 0.9)), 0.7, stagger + 0.15)
+					target_hits[tid] = hit_idx + 1
 			"steal", "scan", "recipe_discovered":
 				hud.message(str(e.text))
 			"enemy_flee":

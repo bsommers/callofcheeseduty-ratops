@@ -46,4 +46,6 @@ func _initialize() -> void:
 				for x: Variant in fails.slice(0, 12):
 					print("     - %s" % str(x))
 	print("TESTS %d passed, %d failed (%.1fs)" % [passed, failed, (Time.get_ticks_msec() - t0) / 1000.0])
+	await process_frame
+	await process_frame
 	quit(1 if failed > 0 else 0)

@@ -254,4 +254,9 @@ func run(p_tree: SceneTree) -> int:
 	for n: String in notes:
 		print("  note: ", n)
 	print("QA PLAYTHROUGH DEFECTS: ", defects.size())
+	if root != null and is_instance_valid(root):
+		root.queue_free()
+	Director.reset()
+	await tree.process_frame
+	await tree.process_frame
 	return defects.size()

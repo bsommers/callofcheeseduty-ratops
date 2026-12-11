@@ -83,4 +83,6 @@ func test_full_loop() -> void:
 	check(Story.qstage(Story.MAIN) == 99, "main quest done")
 	check(GameState.flag("game_complete", false), "game_complete flag")
 	root.queue_free()
+	Director.reset()
+	await tree.process_frame
 	await tree.process_frame

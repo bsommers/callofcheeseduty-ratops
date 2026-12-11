@@ -38,7 +38,7 @@ const ENCOUNTERS: Dictionary = {
 	"meadow_grunts": {"name": "Grunt Patrol", "area": "crop_fields", "enemies": ["rat_grunt", "rat_grunt"], "level": 1, "bg": "fields", "weight": 5},
 	"meadow_pair": {"name": "Rat and Crow", "area": "crop_fields", "enemies": ["rat_grunt", "crow"], "level": 2, "bg": "fields", "weight": 4},
 	"crop_crows": {"name": "Crow Swarm", "area": "crop_fields", "enemies": ["crow", "crow", "crow"], "level": 2, "bg": "fields", "weight": 3},
-	"crop_mixed": {"name": "Field Raiders", "area": "crop_fields", "enemies": ["rat_grunt", "rat_sapper", "crow"], "level": 2, "bg": "fields", "weight": 3},
+	"crop_mixed": {"name": "Field Raiders", "area": "crop_fields", "enemies": ["rat_grunt", "rat_sapper"], "level": 2, "bg": "fields", "weight": 3},
 	"scarecrow_patch": {"name": "The Wrong Scarecrow", "area": "crop_fields", "enemies": ["moldy_scarecrow", "crow"], "level": 8, "bg": "fields", "weight": 1},
 	# ------------------------------------------------------- coop / pond / orchard (lv 3-8)
 	"coop_raid": {"name": "Coop Raid", "area": "coop", "enemies": ["weasel", "rat_grunt"], "level": 3, "bg": "coop", "weight": 3},
