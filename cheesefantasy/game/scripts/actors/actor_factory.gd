@@ -7,6 +7,7 @@ extends RefCounted
 ## (coloured capsule + head + name label) that has every standard clip, so the game always runs.
 
 const MODEL_DIR: String = "res://assets/models/"
+const _CatFur: GDScript = preload("res://scripts/actors/cat_fur.gd")
 const ALL_CLIPS: Array = ["idle", "walk", "run", "attack", "cast", "hurt", "down", "victory", "defend",
 	"summon_intro", "special", "outro", "intro"]
 
@@ -38,6 +39,8 @@ static func spawn(model_id: String, height: float = 0.0) -> Node3D:
 	if is_ph:
 		root = make_placeholder(model_id)
 	rig.setup(model_id, root, is_ph)
+	if not is_ph and bool(_CatFur.call("is_cat", model_id)):
+		_CatFur.call("apply", model_id, root)
 	var aabb: AABB = measure(root)
 	rig.height = aabb.size.y if aabb.size.y > 0.01 else 1.0
 	if height > 0.0 and aabb.size.y > 0.01:
